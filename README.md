@@ -2,7 +2,7 @@
 
 在 Windows 上通过 SSH 同时查看多台 Linux 服务器的 NVIDIA 显卡、计算进程和磁盘余量。选好空闲显卡后，可以直接在内置终端进入对应服务器。远端无需安装常驻服务。
 
-**[下载 Windows x64 程序](https://github.com/BiYing-bwcx/GPUDesk/releases/download/v1.8/GPUDesk-v1.8-Windows-x64.zip)** · [完整源码 ZIP](https://github.com/BiYing-bwcx/GPUDesk/releases/download/v1.8/GPUDesk-v1.8-Source.zip) · [SHA-256 校验值](https://github.com/BiYing-bwcx/GPUDesk/releases/download/v1.8/SHA256SUMS.txt) · [版本说明](https://github.com/BiYing-bwcx/GPUDesk/releases/tag/v1.8)
+**[下载 Windows x64 程序](release/GPUDesk-v1.8-Windows-x64.zip)** · [完整源码 ZIP](release/GPUDesk-v1.8-Source.zip) · [SHA-256 校验值](release/SHA256SUMS.txt)
 
 ![GPUDesk v1.8 综合视图，展示两台演示主机的显卡、进程和磁盘余量](docs/overview.png)
 
@@ -81,4 +81,5 @@
 ## 许可证
 
 GPUDesk 使用 [MIT 许可证](LICENSE)，允许商用、修改和再分发，请保留版权和许可声明。随附的第三方组件分别遵循 [WebView2](vendor/WebView2-LICENSE.txt)、[xterm.js](vendor/xterm-LICENSE.txt) 和 [Fit 插件](vendor/fit-LICENSE.txt) 的许可条款。
+
 

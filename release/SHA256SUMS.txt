@@ -1,0 +1,2 @@
+941bd0dd6d11c10a6a968a37eb7be33d0f81d6618f8d263f79ce4e7b984adb63  GPUDesk-v1.8-Source.zip
+daae4b3121b0e180d8e29bf0c1fbcf1310470cb416b18f902c0265e376819282  GPUDesk-v1.8-Windows-x64.zip
