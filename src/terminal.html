@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<style>/*CSS*/
+html,body,#screen{height:100%;box-sizing:border-box;margin:0;overflow:hidden;background:#101e31}body{padding:12px 8px 10px 15px}
+::-webkit-scrollbar{width:8px}::-webkit-scrollbar-thumb{background:#384e69;border-radius:6px}</style></head>
+<body><div id="screen"></div><script>/*TERM*/</script><script>/*FIT*/</script>
+<script>
+'use strict';
+const term=new Terminal({fontFamily:'Consolas, "Microsoft YaHei UI", monospace',fontSize:15,cursorBlink:true,scrollback:4000,theme:{background:'#101e31',foreground:'#e8f1fc',cursor:'#50dfbc',selectionBackground:'#385978',blue:'#619fff',green:'#52d8af',red:'#ff8289'}});
+const fit=new FitAddon.FitAddon(); term.loadAddon(fit);
+const host=window.chrome.webview;
+term.open(document.getElementById('screen'));
+document.addEventListener('paste',e=>{e.preventDefault();e.stopImmediatePropagation();host.postMessage('P');},true);
+document.addEventListener('drop',e=>{e.preventDefault();e.stopImmediatePropagation();},true);
+term.onData(data=>host.postMessage('I'+data));
+term.attachCustomKeyEventHandler(e=>{
+ if(e.ctrlKey&&e.shiftKey&&['KeyC','KeyV'].includes(e.code)){
+   e.preventDefault();
+   if(e.type==='keydown')host.postMessage(e.code==='KeyC'?'C'+term.getSelection():'P');
+   return false;
+ }
+ return true;
+});
+host.addEventListener('message',e=>{
+ const k=e.data[0],s=e.data.slice(1);
+ if(k==='O')term.write(s);
+ if(k==='P')term.paste(s);
+ if(k==='F'){fit.fit();term.focus();}
+ if(k==='C')host.postMessage('C'+term.getSelection());
+});
+function layout(){
+ if(innerWidth<60||innerHeight<40)return;
+ fit.fit();host.postMessage('R'+term.cols+','+term.rows);
+}
+new ResizeObserver(layout).observe(document.body);layout();term.focus();
+host.postMessage('READY');
+</script></body></html>
